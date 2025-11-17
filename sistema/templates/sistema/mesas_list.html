@@ -1,0 +1,32 @@
+{% extends "sistema/base.html" %}
+
+{% block conteudo %}
+<h2>Mesas</h2>
+
+<form method="post" class="mb-4">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-success" type="submit">Adicionar Mesa</button>
+</form>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Número</th>
+            <th>Descrição</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for mesa in mesas %}
+        <tr>
+            <td>{{ mesa.numero }}</td>
+            <td>{{ mesa.descricao }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2">Nenhuma mesa cadastrada</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "sistema/base.html" %}
+
+{% block conteudo %}
+<h2>Dashboard</h2>
+<p>Total de pedidos: <strong>{{ total_pedidos }}</strong></p>
+
+<h4>Itens mais pedidos</h4>
+<table class="table table-striped mt-2">
+    <thead>
+        <tr>
+            <th>Item</th>
+            <th>Quantidade</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item, quantidade in ranking %}
+        <tr>
+            <td>{{ item }}</td>
+            <td>{{ quantidade }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2">Nenhum pedido ainda</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
